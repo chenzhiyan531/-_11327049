@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>志彥的小天地</title>
+
+    <style>
+        /* ===== 基礎設定 ===== */
+        body {
+            margin: 0;
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* ===== 側邊導覽列 (電腦版) ===== */
+        .sidebar {
+            width: 220px;
+            background: #2c3e50;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            right: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 25px 15px;
+            color: #bdc3c7;
+            text-decoration: none;
+            text-align: center;
+            border-bottom: 1px solid #34495e;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar a.active {
+            color: white;
+            background: #3498db;
+            font-weight: bold;
+        }
+
+        /* ===== 內容區域 ===== */
+        .content {
+            margin-right: 220px;
+            padding: 40px;
+        }
+
+        section {
+            display: none; /* 預設隱藏所有區塊 */
+        }
+
+        section.active {
+            display: block; /* 只顯示啟用的區塊 */
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        /* ===== 電腦版：圖片加文字 (Hero 區塊) ===== */
+        .hero {
+            height: 80vh;
+            background: 
+                linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border-radius: 15px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            background: rgba(0,0,0,0.6);
+            padding: 30px 50px;
+            border-radius: 15px;
+        }
+
+        /* 電腦版預設隱藏手機版專用文字 */
+        .mobile-home-title {
+            display: none;
+        }
+
+        /* ===== 卡片樣式 ===== */
+        .card {
+            background: white;
+            padding: 30px;
+            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* ===== 手機版控制 (核心要求) ===== */
+        @media screen and (max-width: 768px) {
+            
+            /* 1. 隱藏圖片區塊 */
+            .hero {
+                display: none !important; /* 隱藏圖片加文字的區塊 */
+            }
+
+            /* 2. 顯示手機版純文字標題 */
+            .mobile-home-title {
+                display: block;
+                font-size: 28px;
+                font-weight: bold;
+                text-align: center;
+                padding: 60px 20px;
+                color: #2c3e50;
+            }
+
+            /* 3. 選單與內容調整 */
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                top: 0;
+                display: flex;
+            }
+
+            .sidebar a {
+                flex: 1;
+                padding: 15px 5px;
+                font-size: 14px;
+                border-bottom: none;
+            }
+
+            .content {
+                margin-right: 0;
+                margin-top: 60px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <a onclick="showSection('home')" id="btn-home" class="active">首頁</a>
+        <a onclick="showSection('about')" id="btn-about">個人簡介</a>
+        <a onclick="showSection('skills')" id="btn-skills">興趣專長</a>
+    </div>
+
+    <div class="content">
+
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>歡迎來到志彥的小天地 🚀</h1>
+            </div>
+            
+            <div class="mobile-home-title">
+                歡迎來到志彥的小天地 🚀
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>個人簡介</h2>
+            <div class="card">
+                <p>我是陳志彥，來自台中大雅，成長於開明且重視品德的家庭，塑造出我謙遜有禮、勇於挑戰的性格。</p>
+                <p>求學期間多次擔任班長與小組長，培養了優秀的領導力與解決問題的能力。</p>
+                <p>我積極參與校內外活動擴展視野，並時刻保持未雨綢繆的學習態度。期許未來成為頂尖科技人才。</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>興趣與專長</h2>
+            <div class="card">
+                <h3>興趣</h3>
+                <ul>
+                    <li>球類運動、騎腳踏車、繪畫、聆聽音樂、觀賞藝術作品</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>專長</h3>
+                <ul>
+                    <li>Arduino UNO, C++, VHDL, ESP32, KiCad</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // 隱藏所有 section
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // 移除所有按鈕 active 樣式
+            const buttons = document.querySelectorAll('.sidebar a');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 顯示當前 section 並幫按鈕加顏色
+            document.getElementById(sectionId).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            // 回到頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
